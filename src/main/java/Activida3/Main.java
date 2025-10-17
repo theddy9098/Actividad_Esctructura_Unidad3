@@ -16,8 +16,19 @@ public class Main {
         for(int i:Numeros){
             System.out.println(i);
         }
-        System.out.println(detectarOrden(Numeros));
+
+        System.out.println("El arreglo es de orden: "+detectarOrden(Numeros));
+
+
+        if (esAritmetica(Numeros)) {
+            System.out.println("El arreglo es una progresión aritmética.");
+        } else if (esGeometrica(Numeros)) {
+            System.out.println("El arreglo es una progresión geométrica.");
+        } else {
+            System.out.println("El arreglo no cumple ninguna progresión.");
         }
+
+    }
 
     public static String detectarOrden(ArrayList<Integer> Numeros) {
         boolean ascendente = IntStream.range(0, Numeros.size() - 1)
@@ -29,6 +40,19 @@ public class Main {
         if (ascendente) return "Ascendente";
         else if (descendente) return "Descendente";
         else return "Desordenado";
+    }
+
+    public static boolean esAritmetica(ArrayList<Integer> Numeros) {
+        if (Numeros.size() < 2) return false;
+        return IntStream.range(1, Numeros.size() - 1)
+                .allMatch(i -> Numeros.get(i + 1) - Numeros.get(i) == Numeros.get(1) - Numeros.get(0));
+    }
+
+
+    public static boolean esGeometrica(ArrayList<Integer> Numeros) {
+        if (Numeros.size() < 2 || Numeros.get(0) == 0) return false;
+        return IntStream.range(1, Numeros.size() - 1)
+                .allMatch(i -> Numeros.get(i) != 0 && (double) Numeros.get(i + 1) / Numeros.get(i) == (double) Numeros.get(1) / Numeros.get(0));
     }
 
 
