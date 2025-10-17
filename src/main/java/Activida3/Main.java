@@ -12,6 +12,8 @@ public class Main {
         Numeros.add(2);
         Numeros.add(3);
         Numeros.add(4);
+        Numeros.add(5);
+        Numeros.add(6);
 
         for(int i:Numeros){
             System.out.println(i);
