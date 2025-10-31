@@ -49,6 +49,16 @@ public class Main {
         conjunto.add(2);
         System.out.println("Mostrar el conjunto: " + conjunto);
 
+        //  Mapa
+        Map<Integer, Long> conteo = Numeros.stream()
+                .collect(Collectors.groupingBy(n -> n, Collectors.counting()));
+        System.out.println("Conteo de cuantas veces se repote: " + conteo);
+
+        //  Búsqueda indexada (Map)
+        Map<Integer, Integer> indice = new HashMap<>();
+        for (int i = 0; i < Numeros.size(); i++) indice.put(i, Numeros.get(i));
+        System.out.println(" índice y valor: " + indice);
+        System.out.println("valor en el índice 3: " + indice.get(3));
 
 
 
