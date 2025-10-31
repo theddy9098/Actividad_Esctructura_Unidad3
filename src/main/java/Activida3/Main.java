@@ -39,6 +39,19 @@ public class Main {
         List<Integer> filtrado = Numeros.stream().filter(n -> n > 3).toList();
         System.out.println("Los numeros Mayores a  3: " + filtrado);
 
+        // sort
+        List<Integer> descendente = new ArrayList<>(Numeros);
+        descendente.sort((a, b) -> b.compareTo(a));
+        System.out.println("Orden descendente: " + descendente);
+
+        // Set
+        Set<Integer> conjunto = new HashSet<>(Numeros);
+        conjunto.add(2);
+        System.out.println("Mostrar el conjunto: " + conjunto);
+
+
+
+
     }
 
 
