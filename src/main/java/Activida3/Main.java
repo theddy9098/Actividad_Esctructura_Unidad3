@@ -41,7 +41,7 @@ public class Main {
 
         // sort
         List<Integer> descendente = new ArrayList<>(Numeros);
-        descendente.sort((a, b) -> b.compareTo(a));
+        descendente.sort(Comparator.reverseOrder());
         System.out.println("Orden descendente: " + descendente);
 
         // Set
@@ -63,8 +63,6 @@ public class Main {
 
 
     }
-
-
 
 
     public static String detectarOrden(ArrayList<Integer> Numeros) {
