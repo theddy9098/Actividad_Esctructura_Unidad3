@@ -1,7 +1,8 @@
 package Activida3;
 
 
-import java.util.ArrayList;
+import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 
@@ -30,7 +31,18 @@ public class Main {
             System.out.println("El arreglo no cumple ninguna progresión.");
         }
 
+        // MAP
+        List<Integer> doble = Numeros.stream().map(n -> n * 2).toList();
+        System.out.println("El nuevo arreglo es: " + doble);
+
+        // filter
+        List<Integer> filtrado = Numeros.stream().filter(n -> n > 3).toList();
+        System.out.println("Los numeros Mayores a  3: " + filtrado);
+
     }
+
+
+
 
     public static String detectarOrden(ArrayList<Integer> Numeros) {
         boolean ascendente = IntStream.range(0, Numeros.size() - 1)
